@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Umang Srivastav — Possibly Your Favorite Future Person 😉</title>
+<meta name="description" content="A charming, confident, and slightly dangerous dating profile. Enter at your own risk of falling in love.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #fdf6f0;
+    --surface: #fff8f3;
+    --card: #ffffff;
+    --text: #2a1a0e;
+    --muted: #8c7060;
+    --pink: #e8a0b0;
+    --blush: #f5c6d0;
+    --gold: #c9a96e;
+    --gold-light: #f0ddb0;
+    --cream: #fdf0e0;
+    --border: rgba(201,169,110,0.25);
+    --shadow: rgba(232,160,176,0.18);
+    --heart: #e8607a;
+  }
+  [data-theme="dark"] {
+    --bg: #1a0f0a;
+    --surface: #221510;
+    --card: #2d1a10;
+    --text: #f5e8d8;
+    --muted: #b89880;
+    --pink: #c07080;
+    --blush: #8a4050;
+    --gold: #c9a96e;
+    --gold-light: #8a6a38;
+    --cream: #2d1a10;
+    --border: rgba(201,169,110,0.2);
+    --shadow: rgba(200,80,100,0.15);
+    --heart: #e8607a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    transition: background 0.4s, color 0.4s;
+  }
+
+  /* ── FLOATING HEARTS ── */
+  .hearts-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; overflow: hidden; }
+  .heart-particle {
+    position: absolute;
+    bottom: -40px;
+    font-size: 1.2rem;
+    opacity: 0;
+    animation: floatUp linear infinite;
+  }
+  @keyframes floatUp {
+    0%   { opacity: 0; transform: translateY(0) rotate(0deg); }
+    10%  { opacity: 0.7; }
+    90%  { opacity: 0.4; }
+    100% { opacity: 0; transform: translateY(-110vh) rotate(360deg); }
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 2rem;
+    background: rgba(253,246,240,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    transition: background 0.4s;
+  }
+  [data-theme="dark"] nav { background: rgba(26,15,10,0.85); }
+  .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--gold); letter-spacing: 0.02em; }
+  .nav-controls { display: flex; gap: 0.75rem; align-items: center; }
+  .nav-btn {
+    background: var(--card); border: 1px solid var(--border); border-radius: 50px;
+    padding: 0.4rem 1rem; font-size: 0.82rem; cursor: pointer; color: var(--text);
+    transition: all 0.2s; font-family: 'DM Sans', sans-serif;
+  }
+  .nav-btn:hover { background: var(--blush); border-color: var(--pink); }
+
+  /* ── HERO ── */
+  #hero {
+    position: relative; min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 6rem 1.5rem 3rem;
+    background: radial-gradient(ellipse at 30% 70%, rgba(232,160,176,0.35) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 20%, rgba(201,169,110,0.2) 0%, transparent 50%),
+                radial-gradient(ellipse at 60% 50%, rgba(245,198,208,0.2) 0%, transparent 60%),
+                var(--bg);
+    overflow: hidden;
+  }
+  .hero-glow {
+    position: absolute; width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(232,160,176,0.25) 0%, transparent 70%);
+    border-radius: 50%; animation: pulse 4s ease-in-out infinite;
+    pointer-events: none;
+  }
+  @keyframes pulse { 0%,100% { transform: scale(1); opacity: 0.6; } 50% { transform: scale(1.12); opacity: 1; } }
+  .hero-emoji { font-size: 3.5rem; margin-bottom: 1rem; animation: bounce 2s ease-in-out infinite; }
+  @keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+  .hero-title {
+    font-family: 'Playfair Display', serif; font-size: clamp(2rem, 6vw, 4rem);
+    line-height: 1.2; margin-bottom: 1.2rem; position: relative; z-index: 1;
+    background: linear-gradient(135deg, var(--text) 0%, var(--gold) 50%, var(--pink) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .hero-tagline {
+    font-size: clamp(1rem, 2.5vw, 1.3rem); color: var(--muted); margin-bottom: 2.5rem;
+    font-style: italic; position: relative; z-index: 1;
+  }
+  .hero-btn {
+    display: inline-block; padding: 1rem 2.2rem;
+    background: linear-gradient(135deg, var(--gold), var(--pink));
+    color: white; border: none; border-radius: 50px;
+    font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 500;
+    cursor: pointer; text-decoration: none; position: relative; z-index: 1;
+    box-shadow: 0 8px 32px var(--shadow);
+    transition: transform 0.2s, box-shadow 0.2s;
+    animation: shimmer 3s ease-in-out infinite;
+  }
+  @keyframes shimmer { 0%,100% { box-shadow: 0 8px 32px var(--shadow); } 50% { box-shadow: 0 12px 48px rgba(232,160,176,0.5); } }
+  .hero-btn:hover { transform: translateY(-3px) scale(1.02); }
+  .scroll-hint { position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%); animation: scrollBounce 2s ease-in-out infinite; color: var(--muted); font-size: 0.85rem; }
+  @keyframes scrollBounce { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(6px); } }
+
+  /* ── SECTIONS ── */
+  section { position: relative; z-index: 1; }
+  .section-inner { max-width: 900px; margin: 0 auto; padding: 5rem 1.5rem; }
+  .section-label {
+    font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.6rem; font-weight: 500;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 4vw, 2.8rem);
+    line-height: 1.25; margin-bottom: 1rem;
+  }
+  .section-divider {
+    width: 60px; height: 2px;
+    background: linear-gradient(90deg, var(--gold), var(--pink));
+    margin: 1.2rem 0 2rem; border-radius: 2px;
+  }
+
+  /* ── ABOUT ── */
+  #about { background: var(--surface); }
+  .about-bio {
+    font-size: 1.1rem; line-height: 1.9; color: var(--muted); margin-bottom: 3rem;
+    border-left: 3px solid var(--pink); padding-left: 1.2rem;
+  }
+  .about-bio strong { color: var(--text); }
+  .fact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1rem; }
+  .fact-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    padding: 1.5rem 1rem; text-align: center;
+    box-shadow: 0 4px 20px var(--shadow);
+    transition: transform 0.25s, box-shadow 0.25s;
+    cursor: default;
+  }
+  .fact-card:hover { transform: translateY(-6px); box-shadow: 0 12px 40px var(--shadow); }
+  .fact-icon { font-size: 2rem; margin-bottom: 0.6rem; }
+  .fact-card p { font-size: 0.88rem; color: var(--muted); line-height: 1.5; }
+
+  /* ── GALLERY ── */
+  #gallery { background: var(--bg); }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: 180px;
+    gap: 12px;
+  }
+  .gallery-item {
+    border-radius: 14px; overflow: hidden; position: relative;
+    cursor: pointer; background: var(--card);
+    border: 1px solid var(--border);
+    transition: transform 0.3s;
+  }
+  .gallery-item:hover { transform: scale(1.03); z-index: 2; }
+  .gallery-item:nth-child(1) { grid-row: span 2; }
+  .gallery-item:nth-child(4) { grid-row: span 2; }
+  .gallery-placeholder {
+    width: 100%; height: 100%; display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    background: linear-gradient(135deg, var(--blush) 0%, var(--gold-light) 100%);
+    font-size: 3rem; gap: 0.5rem;
+  }
+  .gallery-placeholder span { font-size: 0.8rem; color: var(--muted); font-family: 'DM Sans', sans-serif; }
+  .gallery-caption {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: linear-gradient(transparent, rgba(0,0,0,0.55));
+    color: white; padding: 1rem 0.8rem 0.6rem;
+    font-size: 0.78rem; opacity: 0; transition: opacity 0.3s;
+  }
+  .gallery-item:hover .gallery-caption { opacity: 1; }
+
+  /* Lightbox */
+  .lightbox {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.88);
+    z-index: 1000; display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none; transition: opacity 0.3s;
+  }
+  .lightbox.active { opacity: 1; pointer-events: all; }
+  .lightbox-content {
+    background: var(--card); border-radius: 20px; padding: 2rem;
+    max-width: 400px; text-align: center; position: relative;
+    transform: scale(0.9); transition: transform 0.3s;
+  }
+  .lightbox.active .lightbox-content { transform: scale(1); }
+  .lightbox-emoji { font-size: 4rem; margin-bottom: 1rem; }
+  .lightbox-text { font-style: italic; color: var(--muted); margin-bottom: 1.5rem; }
+  .lightbox-close {
+    position: absolute; top: 1rem; right: 1rem;
+    background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--muted);
+  }
+
+  /* ── PERSONALITY ── */
+  #personality { background: var(--surface); }
+  .bars-list { display: flex; flex-direction: column; gap: 1.4rem; margin-bottom: 2.5rem; }
+  .bar-item {}
+  .bar-label { display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-size: 0.95rem; }
+  .bar-label span:last-child { color: var(--gold); font-weight: 600; }
+  .bar-track { height: 10px; background: var(--cream); border-radius: 10px; overflow: hidden; border: 1px solid var(--border); }
+  .bar-fill {
+    height: 100%; border-radius: 10px;
+    background: linear-gradient(90deg, var(--gold), var(--pink));
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 1.2s cubic-bezier(0.25,1,0.5,1);
+  }
+  .bar-fill.animated { transform: scaleX(1); }
+  .love-lang-box {
+    background: linear-gradient(135deg, var(--card), var(--cream));
+    border: 1px solid var(--border); border-radius: 16px;
+    padding: 1.5rem; text-align: center;
+    font-family: 'Playfair Display', serif; font-size: 1.2rem; font-style: italic;
+    color: var(--text); box-shadow: 0 4px 20px var(--shadow);
+  }
+
+  /* ── IDEAL DATE ── */
+  #dates { background: var(--bg); }
+  .date-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.2rem; }
+  .date-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 20px;
+    padding: 2rem 1.2rem; text-align: center;
+    box-shadow: 0 4px 24px var(--shadow);
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: default;
+  }
+  .date-card:hover { transform: translateY(-8px) rotate(-1deg); box-shadow: 0 16px 48px var(--shadow); }
+  .date-icon { font-size: 2.5rem; margin-bottom: 0.8rem; }
+  .date-card h3 { font-family: 'Playfair Display', serif; font-size: 1rem; margin-bottom: 0.5rem; }
+  .date-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.5; }
+
+  /* ── SOCIAL ── */
+  #social { background: var(--surface); }
+  .social-grid { display: flex; flex-wrap: wrap; gap: 1.5rem; justify-content: center; margin-bottom: 2rem; }
+  .social-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 20px;
+    padding: 2rem 2.5rem; text-align: center; min-width: 180px;
+    box-shadow: 0 4px 20px var(--shadow);
+    text-decoration: none; color: var(--text);
+    transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+    cursor: pointer;
+  }
+  .social-card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px var(--shadow); border-color: var(--pink); }
+  .social-icon { font-size: 2.5rem; margin-bottom: 0.6rem; }
+  .social-name { font-weight: 600; margin-bottom: 0.3rem; }
+  .social-sub { font-size: 0.8rem; color: var(--muted); font-style: italic; line-height: 1.5; }
+
+  /* Instagram modal */
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.8);
+    z-index: 999; display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none; transition: opacity 0.3s;
+  }
+  .modal-overlay.active { opacity: 1; pointer-events: all; }
+  .modal-box {
+    background: var(--card); border-radius: 24px; padding: 3rem 2rem; text-align: center;
+    max-width: 380px; width: 90%; position: relative;
+    box-shadow: 0 24px 80px rgba(232,96,122,0.3);
+    transform: scale(0.85) translateY(20px); transition: transform 0.4s;
+    border: 1px solid var(--pink);
+  }
+  .modal-overlay.active .modal-box { transform: scale(1) translateY(0); }
+  .modal-emoji { font-size: 3.5rem; margin-bottom: 1rem; }
+  .modal-title { font-family: 'Playfair Display', serif; font-size: 1.5rem; margin-bottom: 0.8rem; }
+  .modal-text { color: var(--muted); font-size: 0.95rem; line-height: 1.7; margin-bottom: 1.5rem; }
+  .modal-sub { font-size: 0.82rem; color: var(--gold); font-style: italic; }
+  .modal-close {
+    position: absolute; top: 1rem; right: 1rem;
+    background: none; border: none; font-size: 1.5rem; cursor: pointer;
+    color: var(--muted); transition: color 0.2s;
+  }
+  .modal-close:hover { color: var(--heart); }
+
+  /* ── QUIZ ── */
+  #quiz-btn-section { background: var(--bg); padding: 2rem 1.5rem; text-align: center; }
+  .quiz-launch-btn {
+    background: linear-gradient(135deg, var(--pink), var(--gold));
+    color: white; border: none; border-radius: 50px;
+    padding: 1rem 2.5rem; font-size: 1.05rem; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; font-weight: 500;
+    box-shadow: 0 8px 32px var(--shadow); transition: transform 0.2s;
+  }
+  .quiz-launch-btn:hover { transform: scale(1.05); }
+  .quiz-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.8);
+    z-index: 998; display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none; transition: opacity 0.3s;
+  }
+  .quiz-overlay.active { opacity: 1; pointer-events: all; }
+  .quiz-box {
+    background: var(--card); border-radius: 28px; padding: 2.5rem;
+    max-width: 420px; width: 92%; text-align: center;
+    border: 1px solid var(--border); position: relative;
+    transform: scale(0.88); transition: transform 0.4s;
+  }
+  .quiz-overlay.active .quiz-box { transform: scale(1); }
+  .quiz-close {
+    position: absolute; top: 1rem; right: 1rem;
+    background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--muted);
+  }
+  .quiz-title { font-family: 'Playfair Display', serif; font-size: 1.5rem; margin-bottom: 0.5rem; }
+  .quiz-sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.8rem; }
+  .quiz-question { margin-bottom: 1.2rem; }
+  .quiz-q-text { font-size: 1rem; font-weight: 500; margin-bottom: 0.7rem; }
+  .quiz-options { display: flex; gap: 0.6rem; justify-content: center; flex-wrap: wrap; }
+  .quiz-opt {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 50px; padding: 0.4rem 1rem; font-size: 0.88rem;
+    cursor: pointer; transition: all 0.2s; font-family: 'DM Sans', sans-serif; color: var(--text);
+  }
+  .quiz-opt:hover, .quiz-opt.selected { background: var(--blush); border-color: var(--pink); }
+  .quiz-submit {
+    margin-top: 1.5rem; background: linear-gradient(135deg, var(--gold), var(--pink));
+    color: white; border: none; border-radius: 50px; padding: 0.8rem 2rem;
+    font-size: 0.95rem; cursor: pointer; font-family: 'DM Sans', sans-serif;
+    transition: transform 0.2s; display: none;
+  }
+  .quiz-submit:hover { transform: scale(1.04); }
+  .quiz-result { display: none; }
+  .quiz-result-emoji { font-size: 4rem; margin-bottom: 0.8rem; }
+  .quiz-result-title { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--heart); margin-bottom: 0.6rem; }
+  .quiz-result-text { color: var(--muted); font-size: 0.95rem; line-height: 1.7; }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--surface); }
+  .contact-lead { font-size: 1.1rem; color: var(--muted); font-style: italic; margin-bottom: 2.5rem; }
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; max-width: 520px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-field {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 0.85rem 1rem; font-size: 0.95rem; color: var(--text);
+    font-family: 'DM Sans', sans-serif; transition: border-color 0.2s;
+    outline: none;
+  }
+  .form-field:focus { border-color: var(--pink); }
+  .form-field::placeholder { color: var(--muted); }
+  textarea.form-field { resize: vertical; min-height: 110px; }
+  .form-submit {
+    background: linear-gradient(135deg, var(--gold), var(--pink));
+    color: white; border: none; border-radius: 50px;
+    padding: 0.9rem 2.2rem; font-size: 1rem; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; font-weight: 500;
+    align-self: flex-start; transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 6px 24px var(--shadow);
+  }
+  .form-submit:hover { transform: translateY(-2px); box-shadow: 0 10px 36px var(--shadow); }
+  .form-success { display: none; color: var(--gold); font-size: 1.1rem; font-style: italic; margin-top: 1rem; }
+
+  /* ── EASTER EGG ── */
+  #easter-egg {
+    background: var(--bg); text-align: center; padding: 3rem 1.5rem;
+    opacity: 0; transform: translateY(30px); transition: opacity 0.8s, transform 0.8s;
+  }
+  #easter-egg.revealed { opacity: 1; transform: translateY(0); }
+  .egg-text { font-family: 'Playfair Display', serif; font-size: 1.4rem; line-height: 1.8; color: var(--muted); font-style: italic; }
+  .egg-text strong { color: var(--gold); }
+
+  /* ── FOOTER ── */
+  footer { background: var(--surface); border-top: 1px solid var(--border); text-align: center; padding: 2rem; color: var(--muted); font-size: 0.85rem; }
+  footer span { color: var(--heart); }
+
+  /* Reveal animation */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s, transform 0.7s; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 640px) {
+    .gallery-grid { grid-template-columns: 1fr 1fr; }
+    .gallery-item:nth-child(1), .gallery-item:nth-child(4) { grid-row: span 1; }
+    .form-row { grid-template-columns: 1fr; }
+    nav { padding: 0.8rem 1rem; }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- Floating hearts -->
+<div class="hearts-canvas" id="heartsCanvas"></div>
+
+<!-- Nav -->
+<nav>
+  <div class="nav-logo">✨ Umang</div>
+  <div class="nav-controls">
+    <button class="nav-btn" id="themeBtn">🌙 Dark</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-emoji">💌</div>
+  <h1 class="hero-title">Hi, I'm Umang —<br>Possibly Your Favorite Future Person 😉</h1>
+  <p class="hero-tagline">Currently accepting applications for the <em>'Forever Partner'</em> position.</p>
+  <a href="#about" class="hero-btn">Get to Know Me ⚠️ May Cause Feelings</a>
+  <div class="scroll-hint">↓ scroll to fall for me</div>
+</section>
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="reveal">
+      <p class="section-label">Chapter One</p>
+      <h2 class="section-title">The Main Character</h2>
+      <div class="section-divider"></div>
+    </div>
+    <p class="about-bio reveal">
+      I'm <strong>Umang</strong>. Equal parts ambition and affection.<br>
+      I can discuss career goals in the morning and argue about which movie to watch at night.<br>
+      I believe in <strong>loyalty, laughter, and late-night deep talks</strong>.<br><br>
+      I'll make you laugh at 2am, remember how you like your coffee, and somehow still be the one
+      who makes things feel easy. Warning: I <em>may</em> steal your fries and your heart — usually in that order.
+    </p>
+    <div class="fact-grid reveal">
+      <div class="fact-card">
+        <div class="fact-icon">☕</div>
+        <p>Powered by coffee & compliments</p>
+      </div>
+      <div class="fact-card">
+        <div class="fact-icon">🎧</div>
+        <p>Romantic playlist curator (certified)</p>
+      </div>
+      <div class="fact-card">
+        <div class="fact-icon">✈️</div>
+        <p>Your future travel partner in crime</p>
+      </div>
+      <div class="fact-card">
+        <div class="fact-icon">🧠</div>
+        <p>Smart enough to impress you</p>
+      </div>
+      <div class="fact-card">
+        <div class="fact-icon">😌</div>
+        <p>Soft enough to genuinely care</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="section-inner">
+    <div class="reveal">
+      <p class="section-label">The Visual Evidence</p>
+      <h2 class="section-title">Proof I'm Real</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="gallery-grid reveal">
+      <div class="gallery-item" onclick="openLightbox('🌇','Golden hour hits different')">
+        <div class="gallery-placeholder">📸<span>Sunset Vibes</span></div>
+        <div class="gallery-caption">✨ The golden hour version of me</div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('🏔️','Adventure mode: ON')">
+        <div class="gallery-placeholder">🏔️<span>Travel Umang</span></div>
+        <div class="gallery-caption">I go places — want to come?</div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('👔','Yes, I clean up well. But I also look good in hoodies.')">
+        <div class="gallery-placeholder">✨<span>Dressed Up</span></div>
+        <div class="gallery-caption">Yes, I clean up well. But I also look good in hoodies.</div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('☕','Coffee date with me hits different')">
+        <div class="gallery-placeholder">☕<span>Coffee Umang</span></div>
+        <div class="gallery-caption">Coffee is my love language (step 1)</div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('😄','Candid and unserious')">
+        <div class="gallery-placeholder">😄<span>Candid Shot</span></div>
+        <div class="gallery-caption">Unfiltered & worth it</div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('🌊','Beach me > Board room me (slightly)')">
+        <div class="gallery-placeholder">🌊<span>Beach Mode</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox(this)">
+  <div class="lightbox-content" onclick="event.stopPropagation()">
+    <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+    <div class="lightbox-emoji" id="lbEmoji"></div>
+    <p class="lightbox-text" id="lbText"></p>
+    <p style="font-size:0.8rem;color:var(--muted);">📱 Real photos coming with better access 😏</p>
+  </div>
+</div>
+
+<!-- PERSONALITY -->
+<section id="personality">
+  <div class="section-inner">
+    <div class="reveal">
+      <p class="section-label">The Stats</p>
+      <h2 class="section-title">Personality Report Card</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="bars-list" id="barsContainer">
+      <div class="bar-item reveal">
+        <div class="bar-label"><span>Loyalty 🤝</span><span>100%</span></div>
+        <div class="bar-track"><div class="bar-fill" data-width="1"></div></div>
+      </div>
+      <div class="bar-item reveal">
+        <div class="bar-label"><span>Humor 😂</span><span>95%</span></div>
+        <div class="bar-track"><div class="bar-fill" data-width="0.95"></div></div>
+      </div>
+      <div class="bar-item reveal">
+        <div class="bar-label"><span>Romantic Energy 💖</span><span>110% 🔥</span></div>
+        <div class="bar-track"><div class="bar-fill" data-width="1"></div></div>
+      </div>
+      <div class="bar-item reveal">
+        <div class="bar-label"><span>Overthinking 🤔</span><span>40% (working on it 😌)</span></div>
+        <div class="bar-track"><div class="bar-fill" data-width="0.40" style="background:linear-gradient(90deg,var(--gold-light),var(--gold))"></div></div>
+      </div>
+    </div>
+    <div class="love-lang-box reveal">
+      💬 My love language? <em>Quality time and annoying you forever.</em>
+    </div>
+  </div>
+</section>
+
+<!-- IDEAL DATE -->
+<section id="dates">
+  <div class="section-inner">
+    <div class="reveal">
+      <p class="section-label">How We'd Spend Our Time</p>
+      <h2 class="section-title">The Ideal Date Menu</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="date-grid">
+      <div class="date-card reveal">
+        <div class="date-icon">🌅</div>
+        <h3>Sunset Walk + Deep Talks</h3>
+        <p>We solve the world's problems while the sky turns pink. You'll talk, I'll actually listen.</p>
+      </div>
+      <div class="date-card reveal">
+        <div class="date-icon">🍦</div>
+        <h3>Late Night Ice Cream Run</h3>
+        <p>Because 11pm is the perfect time for bad decisions and good desserts.</p>
+      </div>
+      <div class="date-card reveal">
+        <div class="date-icon">🎬</div>
+        <h3>Movie Night*</h3>
+        <p>*Not actually watching the movie. You know what this means. ✨</p>
+      </div>
+      <div class="date-card reveal">
+        <div class="date-icon">🏗️</div>
+        <h3>Building a Future</h3>
+        <p>While also building the inside jokes that only we'll understand. Both equally important.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL -->
+<section id="social">
+  <div class="section-inner">
+    <div class="reveal">
+      <p class="section-label">Find Me (Selectively)</p>
+      <h2 class="section-title">Where I Live Online</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="social-grid">
+      <!-- Snapchat -->
+      <a class="social-card" href="https://www.snapchat.com/add/umangsrivastav4" target="_blank" rel="noopener">
+        <div class="social-icon">👻</div>
+        <div class="social-name">Snapchat</div>
+        <div class="social-sub">I look better in snaps. Trust me.</div>
+      </a>
+      <!-- LinkedIn -->
+      <a class="social-card" href="https://www.linkedin.com/in/umang-kumar-436a9b3a7/" target="_blank" rel="noopener">
+        <div class="social-icon">💼</div>
+        <div class="social-name">LinkedIn</div>
+        <div class="social-sub">Yes, I'm professionally stable and emotionally available.</div>
+      </a>
+      <!-- Instagram — modal only -->
+      <div class="social-card" onclick="openInstaModal()">
+        <div class="social-icon">📸</div>
+        <div class="social-name">Instagram</div>
+        <div class="social-sub">Tap to unlock… or not. 👀</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Instagram Modal -->
+<div class="modal-overlay" id="instaModal" onclick="closeInstaModal(this)">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeInstaModal()">✕</button>
+    <div class="modal-emoji">🚫❤️</div>
+    <h2 class="modal-title">NO INSTA</h2>
+    <p class="modal-text">
+      Because I am <strong>only reserved for you.</strong><br><br>
+      No highlight reels. No curated aesthetic. Just real Umang — in person, for you.
+    </p>
+    <p class="modal-sub">✨ Exclusive access requires relationship status upgrade. ✨</p>
+  </div>
+</div>
+
+<!-- QUIZ SECTION -->
+<section id="quiz-btn-section">
+  <div class="section-inner" style="text-align:center;padding:3rem 1.5rem;">
+    <p class="section-label">The Ultimate Test</p>
+    <h2 class="section-title reveal" style="margin-bottom:1rem;">Are We Compatible? 💘</h2>
+    <p style="color:var(--muted);margin-bottom:2rem;" class="reveal">Science says yes. But let's double check.</p>
+    <button class="quiz-launch-btn reveal" onclick="openQuiz()">Take the Quiz →</button>
+  </div>
+</section>
+
+<!-- Quiz Modal -->
+<div class="quiz-overlay" id="quizOverlay">
+  <div class="quiz-box">
+    <button class="quiz-close" onclick="closeQuiz()">✕</button>
+    <div id="quizContent">
+      <h2 class="quiz-title">Are We Compatible? 💘</h2>
+      <p class="quiz-sub">4 questions. Results may be dangerously accurate.</p>
+      <div class="quiz-question">
+        <p class="quiz-q-text">☕ Coffee or tea?</p>
+        <div class="quiz-options" data-q="1">
+          <button class="quiz-opt" onclick="selectOpt(this,'1')">Coffee</button>
+          <button class="quiz-opt" onclick="selectOpt(this,'1')">Tea</button>
+        </div>
+      </div>
+      <div class="quiz-question">
+        <p class="quiz-q-text">🐾 Dog person or cat person?</p>
+        <div class="quiz-options" data-q="2">
+          <button class="quiz-opt" onclick="selectOpt(this,'2')">Dog 🐶</button>
+          <button class="quiz-opt" onclick="selectOpt(this,'2')">Cat 🐱</button>
+        </div>
+      </div>
+      <div class="quiz-question">
+        <p class="quiz-q-text">🌙 Late night talks or early morning walks?</p>
+        <div class="quiz-options" data-q="3">
+          <button class="quiz-opt" onclick="selectOpt(this,'3')">Late night 🌙</button>
+          <button class="quiz-opt" onclick="selectOpt(this,'3')">Early morning ☀️</button>
+        </div>
+      </div>
+      <div class="quiz-question">
+        <p class="quiz-q-text">🤗 Clingy or extra clingy?</p>
+        <div class="quiz-options" data-q="4">
+          <button class="quiz-opt" onclick="selectOpt(this,'4')">Clingy 😅</button>
+          <button class="quiz-opt" onclick="selectOpt(this,'4')">Extra Clingy 😍</button>
+        </div>
+      </div>
+      <button class="quiz-submit" id="quizSubmit" onclick="showResult()">See Our Fate 💫</button>
+    </div>
+    <div class="quiz-result" id="quizResult">
+      <div class="quiz-result-emoji">💘</div>
+      <h2 class="quiz-result-title">Dangerously Compatible</h2>
+      <p class="quiz-result-text">The data doesn't lie. The stars aligned. Something in the universe said <em>"yes, these two."</em><br><br>Consider reaching out. It'd be a shame to ignore the math. 😏</p>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="reveal">
+      <p class="section-label">Slide Into My Life</p>
+      <h2 class="section-title">Think We'd Vibe?</h2>
+      <div class="section-divider"></div>
+      <p class="contact-lead">If you're smiling right now — that's already a sign. ✨</p>
+    </div>
+    <form class="contact-form reveal" onsubmit="submitForm(event)">
+      <div class="form-row">
+        <input class="form-field" type="text" placeholder="Your name 💌" required />
+        <input class="form-field" type="email" placeholder="Your email 📬" required />
+      </div>
+      <textarea class="form-field" placeholder="Tell me something about yourself... or just say hi 👋"></textarea>
+      <button class="form-submit" type="submit">Send It ✨</button>
+      <p class="form-success" id="formSuccess">💌 Message received! Umang will probably smile reading this.</p>
+    </form>
+  </div>
+</section>
+
+<!-- EASTER EGG -->
+<section id="easter-egg">
+  <div style="max-width:600px;margin:0 auto;padding:2rem 1.5rem;">
+    <div class="egg-text">
+      🥚 If you reached here, congratulations.<br><br>
+      You officially care more than most people.<br><br>
+      <strong>That's attractive.</strong>
+    </div>
+    <div style="margin-top:1.5rem;font-size:1.8rem;">💛</div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  Made with <span>♥</span> for Umang Srivastav — a resume for love, a digital personality, a first date. 
+</footer>
+
+<script>
+// ── HEARTS ──
+const canvas = document.getElementById('heartsCanvas');
+const emojis = ['❤️','💕','💖','✨','💗','💝'];
+function createHeart() {
+  const h = document.createElement('div');
+  h.className = 'heart-particle';
+  h.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+  h.style.left = Math.random()*100+'%';
+  h.style.fontSize = (0.7+Math.random()*1.2)+'rem';
+  h.style.animationDuration = (8+Math.random()*10)+'s';
+  h.style.animationDelay = Math.random()*4+'s';
+  canvas.appendChild(h);
+  h.addEventListener('animationend', () => h.remove());
+}
+setInterval(createHeart, 800);
+for(let i=0;i<6;i++) createHeart();
+
+// ── DARK MODE ──
+const themeBtn = document.getElementById('themeBtn');
+themeBtn.addEventListener('click', () => {
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  themeBtn.textContent = isDark ? '🌙 Dark' : '☀️ Light';
+});
+
+// ── SCROLL REVEAL ──
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting) { e.target.classList.add('visible'); }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// ── BAR ANIMATIONS ──
+const barObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting) {
+      e.target.querySelectorAll('.bar-fill').forEach(bar => {
+        setTimeout(()=> bar.classList.add('animated'), 200);
+      });
+    }
+  });
+}, { threshold: 0.3 });
+const barsContainer = document.getElementById('barsContainer');
+if(barsContainer) barObs.observe(barsContainer);
+
+// ── LIGHTBOX ──
+function openLightbox(emoji, text) {
+  document.getElementById('lbEmoji').textContent = emoji;
+  document.getElementById('lbText').textContent = text;
+  document.getElementById('lightbox').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox(el) {
+  if(!el || el.id === 'lightbox') {
+    document.getElementById('lightbox').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+}
+
+// ── INSTAGRAM MODAL ──
+function openInstaModal() {
+  document.getElementById('instaModal').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+function closeInstaModal(el) {
+  if(!el || el.id === 'instaModal') {
+    document.getElementById('instaModal').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+}
+
+// ── QUIZ ──
+const answers = {};
+function openQuiz() {
+  document.getElementById('quizOverlay').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+function closeQuiz() {
+  document.getElementById('quizOverlay').classList.remove('active');
+  document.body.style.overflow = '';
+}
+function selectOpt(btn, q) {
+  btn.closest('.quiz-options').querySelectorAll('.quiz-opt').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  answers[q] = btn.textContent;
+  if(Object.keys(answers).length === 4) {
+    document.getElementById('quizSubmit').style.display = 'block';
+  }
+}
+function showResult() {
+  document.getElementById('quizContent').style.display = 'none';
+  const result = document.getElementById('quizResult');
+  result.style.display = 'block';
+}
+
+// ── CONTACT ──
+function submitForm(e) {
+  e.preventDefault();
+  document.getElementById('formSuccess').style.display = 'block';
+  e.target.reset();
+}
+
+// ── EASTER EGG ──
+const eggObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting) e.target.classList.add('revealed');
+  });
+}, { threshold: 0.5 });
+eggObs.observe(document.getElementById('easter-egg'));
+
+</script>
+
+</body>
+</html>
